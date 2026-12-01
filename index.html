@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundamentos de JSON</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <span class="tag">Atividade Prática Individual</span>
+    <h1>Fundamentos de JSON no Desenvolvimento Web</h1>
+    <p>Entenda a sintaxe, os tipos de valores e como converter dados usando JavaScript.</p>
+  </header>
+
+  <nav>
+    <a href="#conexao">Conexão</a>
+    <a href="#syntax">JSON Syntax</a>
+    <a href="#values">JSON Values</a>
+    <a href="#parse">JSON Parse</a>
+    <a href="#stringify">JSON Stringify</a>
+    <a href="#fontes">Fontes</a>
+  </nav>
+
+  <main>
+
+    <section id="conexao" class="card">
+      <h2>Como os Conceitos se Relacionam</h2>
+      <p>
+        <strong>JSON</strong> (<em>JavaScript Object Notation</em>) é um formato de texto usado para trocar dados entre sistemas (como um site e um servidor). Os quatro conceitos trabalham juntos em um ciclo:
+      </p>
+      <div class="fluxo">
+        <strong>Objeto JavaScript</strong> ➔ <code>JSON.stringify()</code> ➔ <strong>Texto JSON (Syntax + Values)</strong> ➔ <code>JSON.parse()</code> ➔ <strong>Objeto JavaScript</strong>
+      </div>
+    </section>
+
+    <section id="syntax" class="card">
+      <h2>1. JSON Syntax (Sintaxe)</h2>
+      <p>
+        São as regras obrigatórias de escrita para que um texto seja considerado um JSON válido:
+      </p>
+      <ul>
+        <li>Os dados ficam em pares de <code>"chave": valor</code>.</li>
+        <li>Chaves e textos (strings) devem usar sempre <strong>aspas duplas</strong> (<code>" "</code>).</li>
+        <li>Os itens são separados por vírgula, mas <strong>não pode</strong> existir vírgula no último item.</li>
+        <li>Chaves <code>{ }</code> guardam objetos e colchetes <code>[ ]</code> guardam listas (arrays).</li>
+        <li>Não são permitidos comentários no código.</li>
+      </ul>
+
+      <p><strong>Exemplo Válido:</strong></p>
+      <pre class="certo">{
+  "aluno": "Arthur",
+  "curso": "Desenvolvimento de Sistemas",
+  "ativo": true
+}</pre>
+
+      <p><strong>Exemplo Inválido (aspas simples e vírgula sobrando):</strong></p>
+      <pre class="errado">{
+  'aluno': 'Arthur',
+  "ativo": true,
+}</pre>
+    </section>
+
+    <section id="values" class="card">
+      <h2>2. JSON Values (Valores)</h2>
+      <p>
+        Define quais tipos de dados podem ser armazenados dentro de um JSON. Existem <strong>6 tipos válidos</strong>:
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Descrição</th>
+            <th>Exemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>String</strong></td>
+            <td>Texto entre aspas duplas</td>
+            <td><code>"São Vicente"</code></td>
+          </tr>
+          <tr>
+            <td><strong>Number</strong></td>
+            <td>Número inteiro ou decimal</td>
+            <td><code>17</code> ou <code>9.5</code></td>
+          </tr>
+          <tr>
+            <td><strong>Object</strong></td>
+            <td>Outro objeto JSON dentro de chaves</td>
+            <td><code>{"turno": "tarde"}</code></td>
+          </tr>
+          <tr>
+            <td><strong>Array</strong></td>
+            <td>Lista de valores entre colchetes</td>
+            <td><code>["HTML", "CSS", "JS"]</code></td>
+          </tr>
+          <tr>
+            <td><strong>Boolean</strong></td>
+            <td>Valor lógico verdadeiro ou falso</td>
+            <td><code>true</code> ou <code>false</code></td>
+          </tr>
+          <tr>
+            <td><strong>null</strong></td>
+            <td>Valor vazio ou nulo</td>
+            <td><code>null</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        <em>Obs.: Funções e valores <code>undefined</code> não são aceitos no formato JSON.</em>
+      </p>
+    </section>
+
+    <section id="parse" class="card">
+      <h2>3. JSON Parse (<code>JSON.parse()</code>)</h2>
+      <p>
+        Quando recebemos dados de uma API ou servidor, eles chegam como texto puro (string). O método <code>JSON.parse()</code> transforma esse texto JSON em um <strong>objeto JavaScript</strong> para que possamos acessar suas propriedades no código.
+      </p>
+      <p>
+        Se o texto não respeitar as regras da <strong>JSON Syntax</strong>, o <code>JSON.parse()</code> gera um erro.
+      </p>
+
+      <pre>// Texto JSON recebido
+const texto = '{"materia": "Programação Web", "nota": 10}';
+
+// Converte para Objeto JavaScript
+const dados = JSON.parse(texto);
+
+console.log(dados.materia); // Saída: Programação Web</pre>
+    </section>
+
+    <section id="stringify" class="card">
+      <h2>4. JSON Stringify (<code>JSON.stringify()</code>)</h2>
+      <p>
+        Faz o processo inverso: pega um <strong>objeto JavaScript</strong> e o transforma em uma <strong>string no formato JSON</strong>. Isso é necessário para enviar dados para um servidor ou salvar informações no navegador (<code>localStorage</code>).
+      </p>
+
+      <pre>// Objeto JavaScript
+const tarefa = {
+  titulo: "Atividade de JSON",
+  concluida: true
+};
+
+// Converte para texto JSON
+const jsonTexto = JSON.stringify(tarefa);
+
+console.log(jsonTexto); // Saída: '{"titulo":"Atividade de JSON","concluida":true}'</pre>
+    </section>
+
+    <section id="fontes" class="card">
+      <h2>Fontes Pesquisadas</h2>
+      <ul>
+        <li>
+          <strong>MDN Web Docs:</strong>
+          <a href="https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Core/Scripting/JSON" target="_blank">Trabalhando com JSON</a>
+        </li>
+        <li>
+          <strong>MDN Web Docs:</strong>
+          <a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/JSON" target="_blank">Objeto Global JSON (parse e stringify)</a>
+        </li>
+        <li>
+          <strong>W3Schools:</strong>
+          <a href="https://www.w3schools.com/js/js_json_intro.asp" target="_blank">JavaScript JSON Tutorial</a>
+        </li>
+        <li>
+          <strong>JSON.org:</strong>
+          <a href="https://www.json.org/json-pt.html" target="_blank">Introdução ao JSON</a>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    Desenvolvido por Arthur Moreira Sugahara &bull; Atividade Prática Individual &bull; 2026
+  </footer>
+
+</body>
+</html>
